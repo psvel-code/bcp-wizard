@@ -1,0 +1,436 @@
+    .bcp-wizard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .wizard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .wizard-title {
+      margin: 0;
+      color: #1e293b;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      color: #64748b;
+    }
+
+    .current-step {
+      background: #3b82f6;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .wizard-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .wizard-form {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .mat-horizontal-stepper-header {
+      padding: 16px 24px;
+      background: #f1f5f9;
+    }
+
+    .mat-step-label {
+      color: #64748b;
+    }
+
+    .mat-step-label-selected {
+      color: #3b82f6 !important;
+    }
+
+    .step-content {
+      padding: 24px;
+    }
+
+    .step-title {
+      margin: 0 0 24px 0;
+      color: #1e293b;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      margin: 0 0 8px 0;
+      color: #374151;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-description {
+      margin: 0 0 16px 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .enhanced-input {
+      width: 100%;
+      margin-bottom: 20px;
+      --mdc-text-field-fill-color: #f1f5f9;
+      --mdc-text-field-idle-line-color: transparent;
+    }
+
+    .enhanced-input .mat-form-field-infix {
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    .process-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+    }
+
+    .process-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .process-header h4 {
+      margin: 0;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .owners-section h5 {
+      margin: 16px 0 12px 0;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .owner-group {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: white;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .owner-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .custom-owner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .criticality-section {
+      margin-bottom: 24px;
+    }
+
+    .criticality-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .dependency-item, .notification-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    .add-button {
+      margin-top: 12px;
+    }
+
+    .step-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .global-actions {
+      padding: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .draft-button {
+      background: #6b7280;
+      color: white;
+    }
+
+    .note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .info-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #3b82f6;
+      font-size: 13px;
+      margin-top: 16px;
+      padding: 12px;
+      background: #eff6ff;
+      border-radius: 6px;
+      border-left: 3px solid #3b82f6;
+    }
+
+    .summary-panel {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .summary-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #1e293b;
+    }
+
+    .edit-toggle {
+      color: #3b82f6;
+      transition: transform 0.3s ease;
+    }
+
+    .edit-toggle mat-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .edit-toggle:hover mat-icon {
+      transform: scale(1.1);
+    }
+
+    .summary-content {
+      font-size: 14px;
+      padding: 16px;
+    }
+
+    .summary-content p {
+      margin: 12px 0;
+      color: #4b5563;
+    }
+
+    .summary-content strong {
+      color: #374151;
+    }
+
+    .summary-card {
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .dependency-type {
+      font-weight: 500;
+      color: #3b82f6;
+    }
+
+    .skipped-note {
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .saved-plans-panel {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    .saved-plans-panel h2 {
+      margin: 0 0 16px 0;
+      color: #1e293b;
+      font-size: 20px;
+    }
+
+    .saved-plan-card {
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-plan-card p {
+      margin: 0;
+      color: #4b5563;
+    }
+
+    .plan-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .wizard-content {
+        grid-template-columns: 1fr;
+      }
+      .summary-panel {
+        position: static;
+        order: -1;
+      }
+      .saved-plans-panel {
+        margin-top: 20px;
+      }
+      .mat-horizontal-stepper-header {
+        padding: 12px;
+      }
+      .step-actions,
+      .global-actions .nav-actions,
+      .global-actions .form-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      .step-actions button,
+      .global-actions .nav-actions button,
+      .global-actions .form-actions button {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      .step-actions button:last-child,
+      .global-actions .form-actions button:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wizard-title {
+        font-size: 22px;
+      }
+      .step-indicator {
+        font-size: 14px;
+      }
+      .current-step {
+        padding: 2px 8px;
+      }
+      .step-content {
+        padding: 16px;
+      }
+      .step-title {
+        font-size: 20px;
+      }
+      .section-title {
+        font-size: 16px;
+      }
+      .custom-owner {
+        grid-template-columns: 1fr;
+      }
+      .criticality-inputs {
+        grid-template-columns: 1fr;
+      }
+      .dependency-item,
+      .notification-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wizard-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+      }
+      .wizard-content {
+        padding: 10px;
+      }
+      .mat-step-label {
+        font-size: 14px;
+      }
+      .mat-icon {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      .custom-owner .mat-form-field {
+        width: 100%;
+        margin-bottom: 12px;
+      }
+      .custom-owner .mat-form-field:last-child {
+        margin-bottom: 0;
+      }
+      .step-actions button {
+        font-size: 14px;
+        padding: 8px;
+      }
+    }

@@ -1,0 +1,484 @@
+<div class="bcp-wizard-container">
+  <div class="wizard-header">
+    <h1 class="wizard-title">BCP Interactive Wizard</h1>
+    <!-- <div class="step-indicator">
+          <span class="current-step">Step {{ getActiveStepIndex() + 1 }} of 4</span>
+        </div> -->
+    <img id="logo" src="bcp.jpg" alt="bcp logo" height="50px" width="50px">
+  </div>
+
+  <div class="wizard-content">
+    <!-- Main Wizard Form -->
+    <div class="wizard-form">
+      <form [formGroup]="bcpForm">
+        <mat-accordion class="custom-accordion" multi="true">
+
+          <!-- Step 1: Service & Process Capture -->
+          <mat-expansion-panel [expanded]="isPanelExpanded(0)">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon>business</mat-icon>
+                Service & Process Capture
+              </mat-panel-title>
+              <mat-panel-description>
+                {{ bcpForm.get('name')?.value || 'Not specified' }}
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="step-content">
+              <h2 class="step-title">Service & Process Capture</h2>
+
+              <!-- BCP Details Section -->
+              <div class="form-section">
+                <h3 class="section-title">BCP Details</h3>
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>Name of BCP </mat-label>
+                  <input matInput formControlName="name" placeholder="Enter BCP name">
+                  <mat-error *ngIf="bcpForm.get('name')?.hasError('required') && bcpForm.get('name')?.touched">
+                    BCP Name is required
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>Business Unit (Optional)</mat-label>
+                  <input matInput formControlName="businessUnit" placeholder="Enter business unit">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>Sub-Business Unit (Optional)</mat-label>
+                  <input matInput formControlName="subBusinessUnit" placeholder="Enter sub-business unit">
+                </mat-form-field>
+              </div>
+
+              <!-- Service Section -->
+              <div class="form-section" formGroupName="service">
+                <h3 class="section-title">Service</h3>
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>What's the name of the service you want to protect? </mat-label>
+                  <input matInput formControlName="name" placeholder="Enter service name">
+                  <mat-error
+                    *ngIf="bcpForm.get('service.name')?.hasError('required') && bcpForm.get('service.name')?.touched">
+                    Service name is required
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>Description (Optional)</mat-label>
+                  <textarea matInput formControlName="description" rows="3"
+                    placeholder="Describe the service"></textarea>
+                </mat-form-field>
+                <p class="note"><mat-icon>info</mat-icon> Note: One service per BCP</p>
+              </div>
+
+              <!-- Process Section -->
+              <div class="form-section">
+                <h3 class="section-title">Main Processes</h3>
+                <p class="section-description">What are the main processes this service depends on?</p>
+
+                <div formArrayName="processes">
+                  <div *ngFor="let process of processes.controls; let i = index" [formGroupName]="i"
+                    class="process-card">
+                    <div class="process-header">
+                      <h4>Process {{ i + 1 }}</h4>
+                      <button type="button" mat-icon-button color="warn" (click)="removeProcess(i)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+
+                    <mat-form-field appearance="fill" class="enhanced-input">
+                      <mat-label>Process Name </mat-label>
+                      <input matInput formControlName="name" placeholder="Enter process name">
+                      <mat-error *ngIf="process.get('name')?.hasError('required') && process.get('name')?.touched">
+                        Process name is required
+                      </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="fill" class="enhanced-input">
+                      <mat-label>Sites (Multi-select or add new)</mat-label>
+                      <mat-select formControlName="sites" multiple>
+                        <mat-option *ngFor="let site of hardcodedSites" [value]="site">{{site}}</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <!-- Process Owners -->
+                    <div formGroupName="owners" class="owners-section">
+                      <h5>Process Owners</h5>
+
+                      <div class="owner-group">
+                        <label class="owner-label">Primary Owner </label>
+                        <mat-form-field appearance="fill" class="enhanced-input">
+                          <mat-label>Select from BRT Roster</mat-label>
+                          <mat-select formControlName="primaryRoster"
+                            (selectionChange)="updateOwner($event, 'primary', i)">
+                            <mat-option value="">Select from roster</mat-option>
+                            <mat-option *ngFor="let owner of hardcodedRoster" [value]="owner">
+                              {{ owner.name }} ({{ owner.email }})
+                            </mat-option>
+                          </mat-select>
+                          <mat-error
+                            *ngIf="process.get('owners.primaryRoster')?.value === '' && process.get('owners.primary.name')?.value === '' && process.get('owners.primary.email')?.value === '' && process.get('owners.primaryRoster')?.touched">
+                            Primary Owner is required
+                          </mat-error>
+                        </mat-form-field>
+
+                        <div formGroupName="primary" class="custom-owner">
+                          <mat-form-field appearance="fill" class="enhanced-input">
+                            <mat-label>Name</mat-label>
+                            <input matInput formControlName="name" placeholder="Or enter custom name">
+                          </mat-form-field>
+                          <mat-form-field appearance="fill" class="enhanced-input">
+                            <mat-label>Email</mat-label>
+                            <input matInput formControlName="email" type="email" placeholder="Or enter custom email">
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="owner-group">
+                        <label class="owner-label">Backup Owner</label>
+                        <mat-form-field appearance="fill" class="enhanced-input">
+                          <mat-label>Select from BRT Roster</mat-label>
+                          <mat-select formControlName="backupRoster"
+                            (selectionChange)="updateOwner($event, 'backup', i)">
+                            <mat-option value="">Select from roster</mat-option>
+                            <mat-option *ngFor="let owner of hardcodedRoster" [value]="owner">
+                              {{ owner.name }} ({{ owner.email }})
+                            </mat-option>
+                          </mat-select>
+                        </mat-form-field>
+
+                        <div formGroupName="backup" class="custom-owner">
+                          <mat-form-field appearance="fill" class="enhanced-input">
+                            <mat-label>Name</mat-label>
+                            <input matInput formControlName="name" placeholder="Or enter custom name">
+                          </mat-form-field>
+                          <mat-form-field appearance="fill" class="enhanced-input">
+                            <mat-label>Email</mat-label>
+                            <input matInput formControlName="email" type="email" placeholder="Or enter custom email">
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" mat-raised-button color="accent" (click)="addProcess()" class="add-button">
+                  <mat-icon>add</mat-icon> Add Process
+                </button>
+              </div>
+            </div>
+          </mat-expansion-panel>
+
+          <!-- Step 2: Business Impact Analysis -->
+          <mat-expansion-panel [expanded]="isPanelExpanded(1)">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon>schedule</mat-icon>
+                Business Impact Analysis (BIA)
+              </mat-panel-title>
+              <mat-panel-description>
+                {{ getCriticalityDisplay() }}
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="step-content">
+              <h2 class="step-title">Business Impact Analysis</h2>
+
+              <div class="form-section">
+                <div formGroupName="criticality" class="criticality-section">
+                  <h3 class="section-title">Criticality (MTD)</h3>
+                  <p class="section-description">When does this process need to be restored if disrupted?</p>
+
+                  <div class="criticality-inputs">
+                    <mat-form-field appearance="fill" class="enhanced-input">
+                      <mat-label>Time Unit </mat-label>
+                      <mat-select formControlName="unit">
+                        <mat-option value="hours">Hours</mat-option>
+                        <mat-option value="days">Days</mat-option>
+                      </mat-select>
+                      <mat-error
+                        *ngIf="bcpForm.get('criticality.unit')?.hasError('required') && bcpForm.get('criticality.unit')?.touched">
+                        Time Unit is required
+                      </mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="fill" class="enhanced-input">
+                      <mat-label>Value </mat-label>
+                      <input matInput type="number" formControlName="value" min="1">
+                      <mat-error
+                        *ngIf="bcpForm.get('criticality.value')?.hasError('required') && bcpForm.get('criticality.value')?.touched">
+                        Criticality value is required
+                      </mat-error>
+                      <mat-error
+                        *ngIf="bcpForm.get('criticality.value')?.hasError('min') && bcpForm.get('criticality.value')?.touched">
+                        Value must be at least 1
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>Headcount Requirement</mat-label>
+                  <input matInput type="number" formControlName="headcount" min="0">
+                </mat-form-field>
+
+                <div class="dependencies-section">
+                  <h3 class="section-title">Dependencies</h3>
+                  <p class="section-description">Are there any key systems, vendors, or other processes this depends on?
+                  </p>
+
+                  <div formArrayName="dependencies">
+                    <div *ngFor="let dep of dependencies.controls; let i = index" [formGroupName]="i"
+                      class="dependency-item">
+                      <mat-form-field appearance="fill" class="enhanced-input">
+                        <mat-label>Type </mat-label>
+                        <mat-select formControlName="type">
+                          <mat-option *ngFor="let type of dependencyTypes" [value]="type">{{type}}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="dep.get('type')?.hasError('required') && dep.get('type')?.touched">
+                          Type is required
+                        </mat-error>
+                      </mat-form-field>
+                      <mat-form-field appearance="fill" class="enhanced-input flex-grow">
+                        <mat-label>Name/Description </mat-label>
+                        <input matInput formControlName="name" placeholder="Enter dependency details">
+                        <mat-error *ngIf="dep.get('name')?.hasError('required') && dep.get('name')?.touched">
+                          Name/Description is required
+                        </mat-error>
+                      </mat-form-field>
+                      <button type="button" mat-icon-button color="warn" (click)="removeDependency(i)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="button" mat-raised-button color="accent" (click)="addDependency()" class="add-button">
+                    <mat-icon>add</mat-icon> Add Dependency
+                  </button>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+
+          <!-- Step 3: Communication -->
+          <mat-expansion-panel [expanded]="isPanelExpanded(2)">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon>notifications</mat-icon>
+                Communication
+              </mat-panel-title>
+              <mat-panel-description>
+                {{ bcpForm.value.notifications?.length || 0 }} contacts
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="step-content">
+              <h2 class="step-title">Communication</h2>
+
+              <div class="form-section">
+                <h3 class="section-title">Disruption Notifications</h3>
+                <p class="section-description">Who should be notified if this service is disrupted?</p>
+
+                <div formArrayName="notifications">
+                  <div *ngFor="let notif of notifications.controls; let i = index" [formGroupName]="i"
+                    class="notification-item">
+                    <mat-form-field appearance="fill" class="enhanced-input">
+                      <mat-label>Name </mat-label>
+                      <input matInput formControlName="name" placeholder="Enter contact name" value="">
+                      <mat-error *ngIf="notif.get('name')?.hasError('required') && notif.get('name')?.touched">
+                        Name is required
+                      </mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="fill" class="enhanced-input flex-grow">
+                      <mat-label>Email </mat-label>
+                      <input matInput formControlName="email" type="email" placeholder="Enter email address" value="">
+                      <mat-error *ngIf="notif.get('email')?.hasError('required') && notif.get('email')?.touched">
+                        Email is required
+                      </mat-error>
+                      <mat-error *ngIf="notif.get('email')?.hasError('email') && notif.get('email')?.touched">
+                        Please enter a valid email address
+                      </mat-error>
+                    </mat-form-field>
+                    <button type="button" mat-icon-button color="warn" (click)="removeNotification(i)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" mat-raised-button color="accent" (click)="addNotification()" class="add-button">
+                  <mat-icon>add</mat-icon> Add Contact
+                </button>
+
+                <div class="info-note">
+                  <mat-icon>info</mat-icon>
+                  <span>You can add individuals, groups, or distribution lists</span>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+
+          <!-- Step 4: Risk Assessment -->
+          <mat-expansion-panel [expanded]="isPanelExpanded(3)">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon>warning</mat-icon>
+                Risk Assessment (Optional)
+              </mat-panel-title>
+              <mat-panel-description>
+                {{ skippedSteps.has(3) ? 'Skipped' : (bcpForm.value.risks ? 'Specified' : 'Not specified') }}
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="step-content">
+              <h2 class="step-title">Risk Assessment</h2>
+
+              <div class="form-section">
+                <mat-form-field appearance="fill" class="enhanced-input">
+                  <mat-label>Any major risks to note?</mat-label>
+                  <textarea matInput formControlName="risks" rows="5"
+                    placeholder="e.g., power outage, cyber incident, supply issue"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <!-- Action Buttons Moved Outside Accordion -->
+        <div class="step-actions global-actions">
+          <div class="nav-actions">
+            <!-- No navigation buttons for expansion panels -->
+          </div>
+          <div class="form-actions">
+            <button type="button" mat-raised-button (click)="saveDraft()" class="draft-button">
+              <mat-icon>save</mat-icon> Save Draft
+            </button>
+            <button type="button" mat-raised-button color="primary" (click)="generateResponseCard()"
+              [disabled]="!isFormValid()">
+              <mat-icon>check_circle</mat-icon> Generate Response Card
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Summary Panel -->
+    <div class="summary-panel">
+      <div class="summary-header">
+        <h2>Your Plan So Far</h2>
+        <button mat-icon-button (click)="toggleEditMode()" class="edit-toggle">
+          <mat-icon>{{ editMode ? 'save' : 'edit' }}</mat-icon>
+        </button>
+      </div>
+
+      <mat-accordion class="summary-accordion">
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>business</mat-icon>
+              BCP & Service
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ bcpForm.value.name || 'Not specified' }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <div class="summary-content">
+            <p><strong>BCP Name:</strong> {{ bcpForm.value.name || 'Not specified' }}</p>
+            <p><strong>Business Unit:</strong> {{ bcpForm.value.businessUnit || 'Not specified' }}</p>
+            <p><strong>Service:</strong> {{ bcpForm.value.service?.name || 'Not specified' }}</p>
+            <p><strong>Description:</strong> {{ bcpForm.value.service?.description || 'Not specified' }}</p>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>settings</mat-icon>
+              Processes ({{ bcpForm.value.processes?.length || 0 }})
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="summary-content">
+            <div *ngFor="let process of bcpForm.value.processes; let i = index" class="summary-card">
+              <h6>{{ process.name || 'Unnamed Process' }}</h6>
+              <p><strong>Sites:</strong> {{ process.sites?.join(', ') || 'No sites' }}</p>
+              <p><strong>Primary Owner:</strong> {{ getOwnerDisplay(process.owners?.primary) }}</p>
+              <p><strong>Backup Owner:</strong> {{ getOwnerDisplay(process.owners?.backup) }}</p>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>schedule</mat-icon>
+              Criticality
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ getCriticalityDisplay() }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <div class="summary-content">
+            <p><strong>MTD:</strong> {{ getCriticalityDisplay() }}</p>
+            <p><strong>Min Headcount:</strong> {{ bcpForm.value.headcount || 0 }} people</p>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>device_hub</mat-icon>
+              Dependencies ({{ bcpForm.value.dependencies?.length || 0 }})
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="summary-content">
+            <div *ngFor="let dep of bcpForm.value.dependencies" class="summary-card">
+              <span class="dependency-type">{{ dep.type }}:</span> {{ dep.name }}
+            </div>
+            <p *ngIf="!bcpForm.value.dependencies?.length">No dependencies specified</p>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>notifications</mat-icon>
+              Notifications ({{ bcpForm.value.notifications?.length || 0 }})
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="summary-content">
+            <div *ngFor="let notif of bcpForm.value.notifications" class="summary-card">
+              {{ notif.name }} ({{ notif.email }})
+            </div>
+            <p *ngIf="!bcpForm.value.notifications?.length">No notifications specified</p>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>warning</mat-icon>
+              Risks
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ skippedSteps.has(3) ? 'Skipped' : (bcpForm.value.risks ? 'Specified' : 'Not specified') }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <div class="summary-content">
+            <p *ngIf="skippedSteps?.has(3)" class="skipped-note">This step was skipped</p>
+            <p *ngIf="!skippedSteps?.has(3)">{{ bcpForm.value.risks || 'No risks specified' }}</p>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <!-- Saved Plans Panel -->
+    <div class="saved-plans-panel">
+      <h2>Saved Plans</h2>
+      <div *ngFor="let plan of savedPlans" class="saved-plan-card">
+        <p><strong>{{ plan.name }}</strong> ({{ plan.status }})</p>
+        <p>{{ plan.status === 'draft' ? 'Last Modified: ' + (plan.lastModified | date) : 'Completed: ' +
+          (plan.completedAt | date) }}</p>
+        <div class="plan-actions">
+          <button *ngIf="plan.status === 'draft'" mat-button (click)="loadDraft(plan)">Load</button>
+          <button *ngIf="plan.status === 'completed'" mat-button (click)="viewPlan(plan)">View</button>
+          <button mat-button color="warn" (click)="deletePlan(plan)">Delete</button>
+          <button mat-button (click)="editPlan(plan)">Edit</button>
+        </div>
+      </div>
+      <p *ngIf="savedPlans.length === 0">No saved plans available.</p>
+    </div>
+  </div>
+</div>
